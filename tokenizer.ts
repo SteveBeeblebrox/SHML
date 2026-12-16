@@ -12,7 +12,7 @@ class Tokenizer implements Iterator<Tokenizer.Token, void, Tokenizer.Actions | u
         let match;
         loop: for(let pos = this.pos; pos < this.text.length; pos++) {
             for(const [name, [pattern, callback = (token: Tokenizer.Token) => token]] of Object.entries(Object.assign(Object.create(null) as object, actions ?? this.actions))) {
-                if(match = this.text.slice(pos).match(new RegExp(`^(?:${pattern.source})`, pattern.flags))) {
+                if(match = this.text.match(Object.assign(new RegExp(pattern.source, [...new Set(['y', ...pattern.flags])].join('')), {lastIndex: pos}))) {
                     if(!match.length) {
                         throw new Error(`Pattern '${name}' matched empty string`);
                     }
