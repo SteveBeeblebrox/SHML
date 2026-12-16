@@ -42,7 +42,7 @@ class Tokenizer implements Iterator<Tokenizer.Token, void, Tokenizer.Actions | u
     #last?: [Tokenizer.Token | null, number]
 
     peek(filter: (token: Tokenizer.Token | null) => boolean = token => token != null, actions?: Tokenizer.Actions): Tokenizer.Token | null {
-        const [token, _] = this.tokenize(actions);
+        const [token, _] = this.#last = this.tokenize(actions);
         if(filter(token)) {
             return token;
         }
