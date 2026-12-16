@@ -39,12 +39,25 @@ class Tokenizer implements Iterator<Tokenizer.Token, void, Tokenizer.Actions | u
         return this.constructor.name;
     }
 
+    #last?: [Tokenizer.Token | null, number]
+
     peek(filter: (token: Tokenizer.Token | null) => boolean = token => token != null, actions?: Tokenizer.Actions): Tokenizer.Token | null {
         const [token, _] = this.tokenize(actions);
         if(filter(token)) {
             return token;
         }
         return null;
+    }
+
+    commit(): Tokenizer.Token | null {
+        if(this.#last) {
+            const [token, pos] = this.#last;
+            this.seek(pos);
+            this.#last = undefined;
+            return token;
+        } else {
+            throw new Error('Nothing to commit!');
+        }
     }
 
     accept(filter: (token: Tokenizer.Token | null) => boolean = token => token != null, actions?: Tokenizer.Actions): Tokenizer.Token | null {
